@@ -26,6 +26,7 @@ public partial class MainForm : Form
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         picLogo.Image = LoadEmbeddedLogo();
         _statusToolTip.SetToolTip(btnLog, $"Log file: {AdifLogPath}");
+        SetStatus($"Log file: {AdifLogPath}");
 
         // Restored from last run; all checked on first run, so every output is
         // fully inclusive until the user tells it a band their station can't work.
@@ -76,6 +77,8 @@ public partial class MainForm : Form
         }
 
         _settings.AdifLogPath = dialog.FileName;
+        // Saved now, not only on close, so it survives a crash or the updater killing the app.
+        _settings.Save(AppServices.SettingsFilePath);
         _statusToolTip.SetToolTip(btnLog, $"Log file: {dialog.FileName}");
         SetStatus($"Log file: {dialog.FileName}");
         return true;
