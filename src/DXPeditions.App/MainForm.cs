@@ -25,6 +25,7 @@ public partial class MainForm : Form
 
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         picLogo.Image = LoadEmbeddedLogo();
+        _statusToolTip.SetToolTip(btnLog, $"Log file: {AdifLogPath}");
 
         // Restored from last run; all checked on first run, so every output is
         // fully inclusive until the user tells it a band their station can't work.
@@ -55,8 +56,46 @@ public partial class MainForm : Form
     private HashSet<string> GetWorkableBands() =>
         _bandCheckboxes.Where(kv => kv.Value.Checked).Select(kv => kv.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+    private string AdifLogPath => string.IsNullOrWhiteSpace(_settings.AdifLogPath) ? AppServices.DefaultAdifLogPath : _settings.AdifLogPath;
+
+    /// <summary>Lets the user pick which ADIF log to read. Returns false if they cancelled.</summary>
+    private bool ChooseLogFile()
+    {
+        var current = AdifLogPath;
+        using var dialog = new OpenFileDialog
+        {
+            Title = "Choose your ADIF log (for example WSJT-X's wsjtx_log.adi)",
+            Filter = "ADIF logs (*.adi;*.adif)|*.adi;*.adif|All files (*.*)|*.*",
+            CheckFileExists = true,
+            FileName = Path.GetFileName(current),
+            InitialDirectory = Directory.Exists(Path.GetDirectoryName(current)) ? Path.GetDirectoryName(current)! : "",
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return false;
+        }
+
+        _settings.AdifLogPath = dialog.FileName;
+        _statusToolTip.SetToolTip(btnLog, $"Log file: {dialog.FileName}");
+        SetStatus($"Log file: {dialog.FileName}");
+        return true;
+    }
+
+    private void BtnLog_Click(object? sender, EventArgs e) => ChooseLogFile();
+
     private async void BtnFetch_Click(object? sender, EventArgs e)
     {
+        if (!File.Exists(AdifLogPath))
+        {
+            MessageBox.Show(this, $"The log file was not found:\n{AdifLogPath}\n\nChoose where your ADIF log is.", "Log file", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (!ChooseLogFile())
+            {
+                SetStatus("No log file chosen. Use \"Log file...\" to pick one.");
+                return;
+            }
+        }
+
+        var logPath = AdifLogPath;
         btnFetch.Enabled = false;
         _lastResults = null;
         dgvResults.DataSource = null;
@@ -69,7 +108,7 @@ public partial class MainForm : Form
         try
         {
             SetStatus("Reading ADIF log...");
-            var records = await Task.Run(() => AdifLogReader.ReadRecords(AppServices.AdifLogPath).ToList());
+            var records = await Task.Run(() => AdifLogReader.ReadRecords(logPath).ToList());
 
             // Cheap, single-fetch sources first - dx-world's per-article fetch is
             // the expensive one, so it's kicked off last, once these can tell it

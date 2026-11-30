@@ -6,10 +6,13 @@ namespace DXPeditions.App;
 /// <summary>Composition root: builds the shared services MainForm needs.</summary>
 public sealed class AppServices : IDisposable
 {
-    public const string AdifLogPath = @"C:\Users\user\AppData\Local\WSJT-X\wsjtx_log.adi";
-    public const string IotaCacheFilePath = @"C:\Users\user\AppData\Local\DXPeditions\cache\iota_fulllist.json";
-    public const string DxWorldArticleCacheFilePath = @"C:\Users\user\AppData\Local\DXPeditions\cache\dxworld_articles.json";
-    public const string SettingsFilePath = @"C:\Users\user\AppData\Local\DXPeditions\settings.json";
+    private static readonly string LocalData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+    /// <summary>Where WSJT-X keeps its log by default. The user can pick another file in the app (AppSettings.AdifLogPath).</summary>
+    public static readonly string DefaultAdifLogPath = Path.Combine(LocalData, "WSJT-X", "wsjtx_log.adi");
+    public static readonly string IotaCacheFilePath = Path.Combine(LocalData, "DXPeditions", "cache", "iota_fulllist.json");
+    public static readonly string DxWorldArticleCacheFilePath = Path.Combine(LocalData, "DXPeditions", "cache", "dxworld_articles.json");
+    public static readonly string SettingsFilePath = Path.Combine(LocalData, "DXPeditions", "settings.json");
 
     public HttpFetcher Fetcher { get; }
     public DxccReference DxccReference { get; }

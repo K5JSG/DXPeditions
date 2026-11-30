@@ -14,6 +14,9 @@ public sealed class AppSettings
     /// <summary>Null means never saved - every band starts checked.</summary>
     public List<string>? WorkableBands { get; set; }
 
+    /// <summary>The ADIF log to read worked entities from. Null means the WSJT-X default location.</summary>
+    public string? AdifLogPath { get; set; }
+
     /// <summary>Grid vs output panes (top/bottom).</summary>
     public double? MainSplitRatio { get; set; }
 

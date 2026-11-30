@@ -13,6 +13,7 @@ Built by Jeremy S. Gaynor, K5JSG.
 - **Workable-bands filter**: uncheck any band your station can't work and entities whose only unmet band need is on a band you can't use drop out of the needed count, the results grid, and both regex outputs. An entity counts as needed only if at least one checked band is still missing a confirmation in some mode (e.g. 40m SSB confirmed but 40m CW not); unchecked bands are ignored entirely. Changing a checkbox after a Fetch updates everything immediately, without fetching again. The checked bands and the pane splitter positions are remembered between runs.
 - **Fast on repeat runs**: dx-world.net's per-article fetch (normally the slow part) is skipped whenever a cheaper source already has the same callsign's dates, and whatever's still fetched is cached locally between runs. IOTA reference data is cached too and only re-checked about once a month.
 - **One-click output**: a GridTracker 2 "Regex Limiter" string, plus the same regex split into blank-line-separated blocks of 300 characters or less for pasting into HRD DX Cluster Alarms, each with its own Copy to Clipboard button.
+- **Choose your own log** — the **Log file...** button picks the ADIF log to read (WSJT-X's `wsjtx_log.adi` is the default). The choice is remembered, and the app asks if the file can't be found.
 - **Branded app icon and in-window logo** — the DXPeditions logo is the exe/taskbar/title-bar icon and is also shown full-size in the main window.
 
 ## Installation

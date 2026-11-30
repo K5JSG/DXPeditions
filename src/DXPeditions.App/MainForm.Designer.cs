@@ -19,6 +19,7 @@ partial class MainForm
     private Label lblYear;
     private NumericUpDown numYear;
     private Button btnFetch;
+    private Button btnLog;
     private Label lblStatus;
     private FlowLayoutPanel pnlBands;
     private Label lblBands;
@@ -41,6 +42,7 @@ partial class MainForm
         lblYear = new Label { Name = "lblYear" };
         numYear = new NumericUpDown { Name = "numYear" };
         btnFetch = new Button { Name = "btnFetch" };
+        btnLog = new Button { Name = "btnLog" };
         lblStatus = new Label { Name = "lblStatus" };
         pnlBands = new FlowLayoutPanel { Name = "pnlBands" };
         lblBands = new Label { Name = "lblBands" };
@@ -74,6 +76,7 @@ partial class MainForm
         pnlToolbar.Height = 44;
         pnlToolbar.Padding = new Padding(8);
         pnlToolbar.Controls.Add(lblStatus);
+        pnlToolbar.Controls.Add(btnLog);
         pnlToolbar.Controls.Add(btnFetch);
         pnlToolbar.Controls.Add(numYear);
         pnlToolbar.Controls.Add(lblYear);
@@ -107,12 +110,18 @@ partial class MainForm
         btnFetch.Text = "Fetch";
         btnFetch.Click += BtnFetch_Click;
 
+        // btnLog
+        btnLog.Location = new Point(404, 8);
+        btnLog.Width = 90;
+        btnLog.Text = "Log file...";
+        btnLog.Click += BtnLog_Click;
+
         // lblStatus
         // Fixed width (sized to stop short of the logo in MainForm.OnResize) with an
         // ellipsis, so a long status line doesn't run underneath the logo.
         lblStatus.AutoSize = false;
         lblStatus.AutoEllipsis = true;
-        lblStatus.Location = new Point(404, 14);
+        lblStatus.Location = new Point(504, 14);
         lblStatus.Height = 20;
         lblStatus.Text = string.Empty;
 

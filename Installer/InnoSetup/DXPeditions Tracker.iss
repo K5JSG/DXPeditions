@@ -36,7 +36,8 @@ AppUpdatesURL={#MyAppURL}/releases
 VersionInfoVersion={#MyAppVersion}
 
 DefaultDirName={autopf}\{#MyAppPublisher}\{#MyAppName}
-DefaultGroupName={#MyAppName}
+; Start menu: K5JSG\<program name>\ (all K5JSG installers use this layout)
+DefaultGroupName={#MyAppPublisher}\{#MyAppName}
 DisableProgramGroupPage=yes
 DisableDirPage=no
 AllowNoIcons=yes
@@ -84,6 +85,10 @@ Source: "..\..\License.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsource
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\Uninstall {#MyAppName}"; Filename: "{uninstallexe}"
+
+[InstallDelete]
+; Older versions put the Start menu folder directly under Programs; remove it so an upgrade leaves one folder.
+Type: filesandordirs; Name: "{autoprograms}\{#MyAppName}"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName} now"; \
