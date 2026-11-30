@@ -39,6 +39,9 @@ DefaultDirName={autopf}\{#MyAppPublisher}\{#MyAppName}
 ; Start menu: K5JSG\<program name>\ (all K5JSG installers use this layout)
 DefaultGroupName={#MyAppPublisher}\{#MyAppName}
 DisableProgramGroupPage=yes
+; Without this an upgrade reuses the group the old version used (a top-level
+; "DXPeditions Tracker" folder) and ignores DefaultGroupName.
+UsePreviousGroup=no
 DisableDirPage=no
 AllowNoIcons=yes
 LicenseFile=..\..\License.txt
