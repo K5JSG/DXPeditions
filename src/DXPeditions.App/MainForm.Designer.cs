@@ -13,26 +13,6 @@ partial class MainForm
         base.Dispose(disposing);
     }
 
-    private Panel pnlToolbar;
-    private Label lblMonth;
-    private ComboBox cmbMonth;
-    private Label lblYear;
-    private NumericUpDown numYear;
-    private Button btnFetch;
-    private Button btnLog;
-    private Label lblStatus;
-    private FlowLayoutPanel pnlBands;
-    private Label lblBands;
-    private SplitContainer splitMain;
-    private DataGridView dgvResults;
-    private SplitContainer splitOutputs;
-    private GroupBox grpGridTracker;
-    private TextBox txtGridTrackerRegex;
-    private Button btnCopyGridTracker;
-    private GroupBox grpHrd;
-    private TextBox txtHrdRegex;
-    private Button btnCopyHrd;
-    private PictureBox picLogo;
 
     private void InitializeComponent()
     {
@@ -232,4 +212,25 @@ partial class MainForm
         grpHrd.PerformLayout();
         ResumeLayout(false);
     }
+
+    private Panel pnlToolbar;
+    private Label lblMonth;
+    private ComboBox cmbMonth;
+    private Label lblYear;
+    private NumericUpDown numYear;
+    private Button btnFetch;
+    private Button btnLog;
+    private Label lblStatus;
+    private FlowLayoutPanel pnlBands;
+    private Label lblBands;
+    private SplitContainer splitMain;
+    private DataGridView dgvResults;
+    private SplitContainer splitOutputs;
+    private GroupBox grpGridTracker;
+    private TextBox txtGridTrackerRegex;
+    private Button btnCopyGridTracker;
+    private GroupBox grpHrd;
+    private TextBox txtHrdRegex;
+    private Button btnCopyHrd;
+    private PictureBox picLogo;
 }

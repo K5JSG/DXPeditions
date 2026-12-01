@@ -205,7 +205,8 @@ public partial class MainForm : Form
             .ToList();
 
         dgvResults.DataSource = rows;
-        dgvResults.Columns[nameof(ResultRow.IsNewEntity)].Visible = false;
+        if (dgvResults.Columns[nameof(ResultRow.IsNewEntity)] is { } newEntityColumn)
+            newEntityColumn.Visible = false;
 
         for (var i = 0; i < rows.Count; i++)
         {

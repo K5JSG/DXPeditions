@@ -15,9 +15,9 @@
     <Authors>Jeremy S. Gaynor</Authors>
     <Company>K5JSG</Company>
     <Copyright>Copyright © 2026 Jeremy S. Gaynor, K5JSG. All rights reserved.</Copyright>
-    <Version>1.5.0</Version>
-    <FileVersion>1.5.0.0</FileVersion>
-    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+    <Version>1.5.1</Version>
+    <FileVersion>1.5.1.0</FileVersion>
+    <AssemblyVersion>1.5.1.0</AssemblyVersion>
     <ApplicationIcon>Resources\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 

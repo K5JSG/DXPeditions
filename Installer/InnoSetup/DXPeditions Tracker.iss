@@ -19,7 +19,7 @@
 
 ; Overridable from the command line: iscc /DMyAppVersion=1.1.0 ...
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.0"
+  #define MyAppVersion "1.5.1"
 #endif
 
 [Setup]
