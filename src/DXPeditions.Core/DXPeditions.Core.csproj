@@ -1,9 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Authors>Jeremy S. Gaynor</Authors>
+    <Company>K5JSG</Company>
+    <Copyright>Copyright © 2026 Jeremy S. Gaynor, K5JSG. All rights reserved.</Copyright>
   </PropertyGroup>
 
   <ItemGroup>

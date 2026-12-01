@@ -20,11 +20,13 @@ Built by Jeremy S. Gaynor, K5JSG.
 
 Download the latest installer from the [Releases](../../releases) page and run it. The app is self-contained — no separate .NET runtime install is required.
 
+The app runs on .NET 11, which needs a supported version of Windows: Windows 11 (Windows 10 22H2 is not on Microsoft's official support list for .NET 11).
+
 Running a newer installer upgrades the existing copy in place: Installed Apps keeps a single entry showing the new version, and your shortcuts stay where they are. It also removes any other installed copy of DXPeditions Tracker and any file an older version installed that the new one no longer ships. Your settings and caches live in `%LocalAppData%\DXPeditions` and are never touched.
 
 ## Building from source
 
-Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download) (Windows, with the Windows Desktop workload) and, optionally, [Inno Setup](https://jrsoftware.org/isdl.php) if you want to build the installer.
+Requirements: [.NET 11 SDK](https://dotnet.microsoft.com/download) (Windows, with the Windows Desktop workload) and, optionally, [Inno Setup](https://jrsoftware.org/isdl.php) if you want to build the installer.
 
 ```powershell
 dotnet build DXPeditions.slnx
@@ -53,3 +55,5 @@ Pushing a `V*.*.*` tag runs `.github\workflows\release.yml` on GitHub Actions, w
 ## License
 
 GNU General Public License v3.0 — see [License.txt](License.txt).
+
+Copyright © 2026 Jeremy S. Gaynor, K5JSG. All rights reserved.
